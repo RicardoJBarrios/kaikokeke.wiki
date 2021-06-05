@@ -45,11 +45,15 @@ $ yarn commit
 $ cz -s
 ```
 
+This is the easiest and recommended way to make changes to the repository, without any additional configuration or actions.
+
 ### Safe plain-vanilla
 
-Always sign your commits.
+You can always manually sign your commit messages.
 
 ```bash
+$ git commit
+
 docs(kaikokeke): update README
 
 Signed-off-by: Your Name <name@email.com>
@@ -63,7 +67,7 @@ $ git commit -s -m 'docs(kaikokeke): update README'
 
 ### Github UI
 
-If you are using online editing in Google Chrome or Firefox, you are lucky and you can use the [`dco-gh-ui` Extension](https://github.com/scottrigby/dco-gh-ui)
+If you are using online editing in Google Chrome or Firefox you can use the [`dco-gh-ui` Extension](https://github.com/scottrigby/dco-gh-ui)
 
 ## How to add sign-offs retroactively
 
