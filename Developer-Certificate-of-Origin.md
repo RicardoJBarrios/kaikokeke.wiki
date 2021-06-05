@@ -1,3 +1,15 @@
+## TOC
+
+- [What is DCO?](#what-is-dco-)
+- [How to add sign-off](#how-to-add-sign-off)
+  - [Commitizen](#commitizen)
+  - [Safe plain-vanilla](#safe-plain-vanilla)
+  - [Github UI](#github-ui)
+- [How to add sign-offs retroactively](#how-to-add-sign-offs-retroactively)
+  - [Amend single commit](#amend-single-commit)
+  - [Rebase](#rebase)
+  - [Interactive rebase](#interactive-rebase)
+
 ## What is DCO?
 
 The [Developer Certificate of Origin (DCO)](https://developercertificate.org/) is a lightweight way for contributors to certify that they wrote or otherwise have the right to submit the code they are contributing to the project.
