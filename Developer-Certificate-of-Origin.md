@@ -1,4 +1,6 @@
-The Developer Certificate of Origin (DCO) is a lightweight way for contributors to certify that they wrote or otherwise have the right to submit the code they are contributing to the project.
+## What is DCO?
+
+The [Developer Certificate of Origin (DCO)](https://developercertificate.org/) is a lightweight way for contributors to certify that they wrote or otherwise have the right to submit the code they are contributing to the project.
 
 ```
 By making a contribution to this project, I certify that:
@@ -26,35 +28,94 @@ By making a contribution to this project, I certify that:
     this project or the open source license(s) involved.
 ```
 
-Contributors to the Kaikokeke project _sign-off_ that they adhere to these requirements by adding a `Signed-off-by` line to commit messages.
+Contributors to the Kaikokeke project _sign-off_ that they adhere to these requirements by adding a `Signed-off-by` line to commit messages. We use [commitlint](https://commitlint.js.org/) to ensures that all commits are signed by the contributor, and [Probot: DCO](https://github.com/probot/dco) to check whether or not commits in a Pull Request do not contain a valid Signed-off-by line.
+
+> **IMPORTANT:** If you don't want to expose your private email in the commit information, you can use the `noreply` email adress [provided by Github](https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/managing-email-preferences/setting-your-commit-email-address).
+
+## How to add sign-off
+
+This manual should help you to add the required `Signed-off-by: Your Name <name@email.com>` to your commits in the pull request.
+
+### Commitizen
+
+The preconfigured [commitizen](https://github.com/commitizen/cz-cli) `commit` script signs the commit by default:
+
+```bash
+$ yarn commit
+$ cz -s
+```
+
+### Safe plain-vanilla
+
+Always sign your commits.
 
 ```bash
 docs(kaikokeke): update README
 
-Signed-off-by: Random Developer <random@developer.example.org>
+Signed-off-by: Your Name <name@email.com>
 ```
 
-Git even has a `-s` command line option to append this automatically to your commit message:
+Git even has a `-s` or `--signoff` command line option to append this automatically to your commit message:
 
 ```bash
 $ git commit -s -m 'docs(kaikokeke): update README'
 ```
 
-If you have already made a commit and forgot to include the sign-off, you can amend your last commit to add the sign-off with the following command, which can then be force pushed.
+### Github UI
+
+If you are using online editing in Google Chrome or Firefox, you are lucky and you can use the [`dco-gh-ui` Extension](https://github.com/scottrigby/dco-gh-ui)
+
+## How to add sign-offs retroactively
+
+### Amend single commit
+
+If there is only a single commit in your pull request, adding the signature is as simple as:
 
 ```bash
-git commit --amend -s
+git commit --amend --no-edit --signoff
+git push -f origin <your branch here>
 ```
 
-We use [commitlint](https://commitlint.js.org/) to ensures that all commits are signed by the contributor, and [Probot: DCO](https://github.com/probot/dco) to check whether or not commits in a Pull Request do not contain a valid Signed-off-by line.
-The [commitizen](https://github.com/commitizen/cz-cli) `commit` script signs the commit by default:
+You can always [squash several commits together](https://stackoverflow.com/questions/5189560/squash-my-last-x-commits-together-using-git).
+
+### Rebase
+
+If there is more than one commit in your pull request and your git client is modern enough (2.13+), rebase the required number of commits with `--signoff`:
 
 ```bash
-$ yarn commit
+git rebase --signoff HEAD^^
 ```
 
-If you do not want to expose your private email you can use the `noreply` email adress [provided by Github](https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/managing-email-preferences/setting-your-commit-email-address).
+Write `^` as many times as there are commits in your pull request.
+Then, force push:
 
 ```bash
-$ git config user.email "<username>@users.noreply.github.com"
+git push -f origin <your branch here>
+```
+
+### Interactive rebase
+
+If there is more than one commit in your pull request and your git is older than 2.13, you can do an interactive rebase with message editing:
+
+```bash
+git rebase -i HEAD^^
+```
+
+Write `^` as many times as there are commits in your pull request.
+A text will open; ensure that there are only your recent commits listed there.
+Otherwise, exit the file and repeat the rebase command with the correct number of `^`.
+
+Now, mark all the commits with "reword" or "r". The rebase process will stop at each of your commits.
+
+Execute as many times as you are asked to:
+
+```bash
+git commit --amend --no-edit --signoff
+git rebase --continue
+```
+
+Then, force push:
+
+```bash
+git push -f origin <your branch here>
 ```
