@@ -30,7 +30,7 @@ By making a contribution to this project, I certify that:
 
 Contributors to the Kaikokeke project _sign-off_ that they adhere to these requirements by adding a `Signed-off-by` line to commit messages. We use [commitlint](https://commitlint.js.org/) to ensures that all commits are signed by the contributor, and [Probot: DCO](https://github.com/probot/dco) to check whether or not commits in a Pull Request do not contain a valid Signed-off-by line.
 
-> **IMPORTANT:** If you don't want to expose your private email in the commit information, you can use the `noreply` email adress [provided by Github](https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/managing-email-preferences/setting-your-commit-email-address).
+> :warning: **Warning:** If you don't want to expose your private email in the commit information, you can use the `noreply` email adress [provided by Github](https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/managing-email-preferences/setting-your-commit-email-address).
 
 ## How to add sign-off
 
